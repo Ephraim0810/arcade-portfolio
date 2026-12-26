@@ -1,0 +1,77 @@
+{
+  "About me": {
+    "name": "About me",
+    "title": "Hey, I’m Ephraim.",
+    "note": "",
+    "text": "I study Applied AI and Analytics at Singapore Polytechnic. I like taking an idea from a notebook to something people can try, whether that means testing a model or building the interface around it."
+  },
+  "Projects": {
+    "name": "Projects",
+    "title": "Project select",
+    "note": "",
+    "text": "I work on AI, data pipelines and web apps. Ask me about a project by name.",
+    "items": [
+      {
+        "slug": "arcade",
+        "title": "Arcade portfolio",
+        "category": "Software",
+        "context": "This site",
+        "summary": "Built a React portfolio that pairs an animated SVG character with a local AI assistant. Visitors can compare projects, open live demos and check which tools match a role.",
+        "stack": "React · Lenis · GSAP · SQLite",
+        "repo": "https://github.com/Ephraim0810/arcade-portfolio",
+        "demo": null,
+        "demoType": null,
+        "preview": null,
+        "image": null,
+        "headline": "Explore my work with a pixel character and a local AI guide.",
+        "cover": "/work/arcade.svg",
+        "approach": "A Node server reads published SQLite records for the gallery and retrieves relevant entries for the Qwen assistant. GSAP and Lenis coordinate the character with each scroll transition.",
+        "evidence": "Tested the transition between Projects and Skills in both directions on desktop and mobile, measuring character size frame by frame.",
+        "figures": []
+      }
+    ]
+  },
+  "Skills": {
+    "name": "Skills",
+    "title": "My toolkit",
+    "note": "",
+    "text": "I use Python and SQL for analysis, PyTorch and TensorFlow for modelling, and JavaScript for web apps.",
+    "items": [
+      {
+        "discipline": "Code",
+        "name": "React",
+        "description": "I built this interface with React.",
+        "examples": [
+          "arcade"
+        ]
+      }
+    ]
+  },
+  "Interests": {
+    "name": "Interests",
+    "title": "After hours",
+    "note": "",
+    "text": "I enjoy films and Muay Thai.",
+    "films": [],
+    "directors": [
+      "Guy Ritchie",
+      "Martin Scorsese"
+    ]
+  },
+  "Contact": {
+    "name": "Contact",
+    "title": "Contact",
+    "note": "",
+    "text": "This public example does not deliver messages.",
+    "links": []
+  },
+  "identity": {
+    "name": "Ephraim",
+    "fullName": "Ephraim",
+    "role": "Applied AI & Analytics",
+    "intro": "Ask about the arcade portfolio.",
+    "location": "Singapore"
+  },
+  "records": [],
+  "featured": []
+}
