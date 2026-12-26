@@ -10,7 +10,7 @@ async function start(){
 }
 const norm=s=>' '+s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '
 const has=(s,k)=>norm(k).length>2&&s.includes(norm(k))
-const hiring=/\b(?:hire (?:you|him|ephraim)|hiring|candidate|qualif\w* for|fit for|good fit|suitable|why (?:you|ephraim)|bring to|role at|job at|position at|internship at|work (?:for|at) [a-z]+ as|consider (?:you|him)|job description|match (?:this|our|the) role)\b/
+const hiring=/\b(?:hire (?:you|him|ephraim)|hiring|candidate|qualif\w* for|fit for|good fit|good hire|good addition|suitable|why (?:you|ephraim)|bring to|(?:role|job|position|internship) (?:at|with|for)|work (?:for|at) [a-z]+ as|consider (?:you|him)|job description|match (?:this|our|the) role|join (?:our|my) team|why should (?:i|we) (?:pick|choose)|(?:experience|background) (?:with|in) (?:data|machine learning|analytics|software|manufacturing))\b/
 const requirements=/\b(?:role|requires?|looking for|need|analyst|engineer|scientist|python|sql|analytics|power bi|machine learning|developer|intern)\b/
 const firstSentence=text=>text.split(/(?<=[.!?])\s+/)[0]
 function hiringAnswer(q,data){
@@ -35,7 +35,11 @@ function hiringAnswer(q,data){
  const chosen=ranked.slice(0,1)
  const extra=ranked.slice(1).find(row=>row.relevant.some(t=>!chosen[0].relevant.includes(t)))
  if(extra)chosen.push(extra)
- const examples=chosen.map(({p,relevant})=>p.title+(relevant.length?' ('+relevant.join(', ')+')':'')+' — '+firstSentence(p.summary))
+ const examples=chosen.map(({p,relevant})=>{
+  const example=p.slug==='warehouse'?firstSentence(p.evidence):firstSentence(p.summary)
+  const result=p.slug==='dashboard'?' '+p.evidence:''
+  return p.title+(relevant.length?' ('+relevant.join(', ')+')':'')+' — '+example+result
+ })
  return {facts:'I’d point to '+(chosen.length===1?'this project':'these projects')+'.\n\n'+examples.join('\n\n')+'\n\n'+(matched.length?'What else does the role require?':'Which tools or responsibilities matter most for this role?'),projects:chosen.map(x=>x.p.slug),record:true}
 }
 export function retrieve(question,last=[],earlier=''){
